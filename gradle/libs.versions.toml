@@ -1,13 +1,13 @@
 [versions]
 # Plugins
-kotlin = "2.4.10"
-kotlinter = "5.7.0"
-versions = "0.61.0"
-dokka = "2.2.0"
+kotlin = "2.5.0"
+kotlinter = "6.0.0"
+versions = "0.67.0"
+dokka = "2.3.1"
 mavenPublish = "0.37.0"
 
 # Libraries
-jgit = "7.7.1.202607240634-r"
+jgit = "8.0.0.202612020050-r"
 
 [plugins]
 kotlin = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }

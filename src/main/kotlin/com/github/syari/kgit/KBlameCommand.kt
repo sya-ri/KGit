@@ -61,4 +61,11 @@ class KBlameCommand(asJ: BlameCommand) : KGitCommand<BlameCommand, BlameResult?>
     fun reverse(start: AnyObjectId, end: Collection<ObjectId>?) {
         asJ.reverse(start, end)
     }
+
+    /**
+     * @see BlameCommand.setIgnoreRevs
+     */
+    fun setIgnoreRevs(revs: Collection<ObjectId>?) {
+        asJ.setIgnoreRevs(revs)
+    }
 }
