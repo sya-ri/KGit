@@ -12,7 +12,7 @@ plugins {
 }
 
 group = "com.github.syari.kgit"
-version = "1.2.2"
+version = "1.3.0"
 
 repositories {
     mavenCentral()
@@ -39,7 +39,6 @@ mavenPublishing {
         ),
     )
     pom {
-        packaging = "pom"
         name.set("KGit")
         description.set("Kotlin Wrapper Library of JGit")
         inceptionYear.set("2020")
