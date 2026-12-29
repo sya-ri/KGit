@@ -6,7 +6,7 @@
 KGit is Kotlin Wrapper Library of [JGit](https://projects.eclipse.org/projects/technology.jgit).
 - Null Safety Methods
 - Command Settings Available Using Lambda Function (No Method Chain)
-- Support JGit features: `7.7.1.202607240634-r`
+- Support JGit features: `7.8.1.202611041320-r`
 
 ## Examples
 
