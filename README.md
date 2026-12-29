@@ -6,7 +6,9 @@
 KGit is Kotlin Wrapper Library of [JGit](https://projects.eclipse.org/projects/technology.jgit).
 - Null Safety Methods
 - Command Settings Available Using Lambda Function (No Method Chain)
-- Support JGit features: `7.8.1.202611041320-r`
+- JGit version `8.0.0.202612020050-r`
+
+Build this branch with JDK 25. JGit 8 requires Java 25 or newer at runtime.
 
 ## Examples
 
@@ -34,7 +36,7 @@ val git: KGit = KGit.cloneRepository {
 
 > [!TIP]
 >
-> - KGit bundles `org.eclipse.jgit:org.eclipse.jgit`.
+> - KGit includes `org.eclipse.jgit:org.eclipse.jgit` as a transitive dependency.
 > - Install the jgit extension library if necessary.
 
 ### build.gradle
