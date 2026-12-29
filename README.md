@@ -8,7 +8,7 @@ KGit is Kotlin Wrapper Library of [JGit](https://projects.eclipse.org/projects/t
 - Command Settings Available Using Lambda Function (No Method Chain)
 - JGit version `8.0.0.202612020050-r`
 
-Build this branch with JDK 25. JGit 8 requires Java 25 or newer at runtime.
+KGit 1.3.0 requires Java 25 or newer to build and run. For Java 17, use [KGit 1.2.2](https://github.com/sya-ri/KGit/releases/tag/v1.2.2).
 
 ## Examples
 
@@ -47,7 +47,7 @@ repositories {
 }
 
 dependencies {
-    implementation 'com.github.sya-ri:kgit:1.2.2'
+    implementation 'com.github.sya-ri:kgit:1.3.0'
 }
 ```
 
@@ -59,7 +59,7 @@ repositories {
 }
 
 dependencies {
-    implementation("com.github.sya-ri:kgit:1.2.2")
+    implementation("com.github.sya-ri:kgit:1.3.0")
 }
 ```
 

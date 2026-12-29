@@ -1,12 +1,14 @@
 name: Deploy
 on:
   workflow_dispatch:
+    inputs:
+      release:
+        description: Publish the selected release tag to Maven Central after validation
+        type: boolean
+        default: false
 
-env:
-  ORG_GRADLE_PROJECT_mavenCentralUsername: ${{ secrets.SONATYPE_USERNAME }}
-  ORG_GRADLE_PROJECT_mavenCentralPassword: ${{ secrets.SONATYPE_PASSWORD }}
-  ORG_GRADLE_PROJECT_signingInMemoryKey: ${{ secrets.SIGNING_KEY }}
-  ORG_GRADLE_PROJECT_signingInMemoryKeyPassword: ${{ secrets.SIGNING_PASSWORD }}
+permissions:
+  contents: read
 
 jobs:
   deploy-linux:
@@ -14,6 +16,16 @@ jobs:
     steps:
       - name: Clone repository
         uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Verify release tag
+        if: inputs.release
+        run: |
+          version=$(sed -n 's/^version = "\(.*\)"$/\1/p' build.gradle.kts)
+          if [[ -z "$version" || "$GITHUB_REF" != "refs/tags/v$version" ]]; then
+            echo "::error::Select the tag matching the project version (v$version)."
+            exit 1
+          fi
       - name: Setup JDK
         uses: actions/setup-java@v6
         with:
@@ -21,5 +33,15 @@ jobs:
           java-version: 25
           cache: gradle
       - name: Deploy
+        env:
+          RELEASE: ${{ inputs.release }}
+          ORG_GRADLE_PROJECT_mavenCentralUsername: ${{ secrets.SONATYPE_USERNAME }}
+          ORG_GRADLE_PROJECT_mavenCentralPassword: ${{ secrets.SONATYPE_PASSWORD }}
+          ORG_GRADLE_PROJECT_signingInMemoryKey: ${{ secrets.SIGNING_KEY }}
+          ORG_GRADLE_PROJECT_signingInMemoryKeyPassword: ${{ secrets.SIGNING_PASSWORD }}
         run: |
-          ./gradlew publish --no-daemon --stacktrace
+          if [[ "$RELEASE" == "true" ]]; then
+            ./gradlew publishAndReleaseToMavenCentral -PmavenCentralDeploymentValidation=PUBLISHED --no-daemon --stacktrace
+          else
+            ./gradlew publish --no-daemon --stacktrace
+          fi
